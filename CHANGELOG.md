@@ -2,6 +2,10 @@
 
 All notable changes to PLIST Viewer are documented here.
 
+## [Unreleased]
+
+- Fix: in a narrow pane (a split or a small window) the outline no longer covers the tree. The outline now sits below the tree and the view scrolls; the wide layout is unchanged.
+
 ## [0.1.3] - 2026-12-15
 
 - Syntax, warning and critical colours come from the theme (Obsidian's `--code-*` and `--color-*` variables), so the viewer follows the theme and light/dark mode. Warning and critical sentences mix that colour with the text colour, so they stay readable on light themes.

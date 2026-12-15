@@ -440,6 +440,18 @@
     flex-direction: column;
   }
 
+  /* Stacked: tree and outline keep their own height and the view scrolls,
+     instead of the tree spilling over the outline in a body cut to the pane. */
+  .plist-viewer__body {
+    flex: 0 0 auto;
+    padding-bottom: 12px;
+  }
+
+  .plist-viewer__main,
+  .plist-viewer__outline {
+    flex: 0 0 auto;
+  }
+
   .plist-viewer__toolbar {
     justify-content: flex-start;
   }
@@ -457,6 +469,16 @@
   .plist-viewer__body {
     display: flex;
     flex-direction: column;
+  }
+
+  .plist-viewer__body {
+    flex: 0 0 auto;
+    padding-bottom: 12px;
+  }
+
+  .plist-viewer__main,
+  .plist-viewer__outline {
+    flex: 0 0 auto;
   }
 
   .plist-viewer__toolbar {
