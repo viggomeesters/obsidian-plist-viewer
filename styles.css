@@ -10,6 +10,10 @@
   --plist-viewer-bool: var(--code-value);
   --plist-viewer-warning: var(--color-orange);
   --plist-viewer-critical: var(--color-red);
+  /* Warning and critical text: the theme colour mixed towards the text colour,
+     so sentences stay readable on light themes. Borders keep the plain colour. */
+  --plist-viewer-warning-text: color-mix(in srgb, var(--plist-viewer-warning) 65%, var(--text-normal));
+  --plist-viewer-critical-text: color-mix(in srgb, var(--plist-viewer-critical) 65%, var(--text-normal));
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -141,7 +145,7 @@
 
 .plist-viewer__pill--error {
   border-color: var(--plist-viewer-critical);
-  color: var(--plist-viewer-critical);
+  color: var(--plist-viewer-critical-text);
 }
 
 .plist-viewer__note {
@@ -159,7 +163,7 @@
 }
 
 .plist-viewer__warnings-title {
-  color: var(--plist-viewer-warning);
+  color: var(--plist-viewer-warning-text);
   font-weight: 700;
   margin-bottom: 6px;
 }
@@ -174,11 +178,11 @@
 }
 
 .plist-viewer__warning--warning {
-  color: var(--plist-viewer-warning);
+  color: var(--plist-viewer-warning-text);
 }
 
 .plist-viewer__warning--critical {
-  color: var(--plist-viewer-critical);
+  color: var(--plist-viewer-critical-text);
 }
 
 .plist-viewer__body {
@@ -267,7 +271,7 @@
 .plist-viewer__sensitive {
   border: 1px solid var(--plist-viewer-warning);
   border-radius: 4px;
-  color: var(--plist-viewer-warning);
+  color: var(--plist-viewer-warning-text);
   font-size: 0.78em;
   padding: 0 5px;
   text-transform: uppercase;
@@ -278,10 +282,6 @@
   font-family: var(--plist-viewer-code);
   overflow-wrap: anywhere;
   white-space: pre-wrap;
-}
-
-.plist-viewer__value.is-sensitive {
-  color: var(--plist-viewer-warning);
 }
 
 .plist-viewer__type-string .plist-viewer__value,
@@ -295,6 +295,15 @@
 
 .plist-viewer__type-bool .plist-viewer__value {
   color: var(--plist-viewer-bool);
+}
+
+/* After the type colours and one class more specific, so a masked value never
+   takes the string or data colour. */
+.plist-viewer__leaf .plist-viewer__value.is-sensitive {
+  background: color-mix(in srgb, var(--plist-viewer-warning) 10%, transparent);
+  border-radius: 4px;
+  color: var(--plist-viewer-warning-text);
+  padding: 0 4px;
 }
 
 .plist-viewer__outline {

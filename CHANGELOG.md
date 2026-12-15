@@ -2,7 +2,8 @@
 
 ## [Unreleased]
 
-- Syntax, warning and critical colours come from the theme (Obsidian's `--code-*` and `--color-*` variables), so the viewer follows the theme and light/dark mode.
+- Syntax, warning and critical colours come from the theme (Obsidian's `--code-*` and `--color-*` variables), so the viewer follows the theme and light/dark mode. Warning and critical sentences mix that colour with the text colour, so they stay readable on light themes.
+- Fix: a masked sensitive value now shows in the warning colour on a soft tint; it used to take the string, data or boolean colour, leaving only the small MASKED chip to mark it.
 
 ## 0.1.2 - 2026-11-16
 
