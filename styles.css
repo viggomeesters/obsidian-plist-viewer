@@ -4,12 +4,12 @@
   --plist-viewer-border: var(--background-modifier-border);
   --plist-viewer-muted: var(--text-muted);
   --plist-viewer-code: var(--font-monospace);
-  --plist-viewer-key: #4fb3ff;
-  --plist-viewer-string: #e9c46a;
-  --plist-viewer-data: #f4a261;
-  --plist-viewer-bool: #62d26f;
-  --plist-viewer-warning: #f59e0b;
-  --plist-viewer-critical: #ef4444;
+  --plist-viewer-key: var(--code-property);
+  --plist-viewer-string: var(--code-string);
+  --plist-viewer-data: var(--code-function);
+  --plist-viewer-bool: var(--code-value);
+  --plist-viewer-warning: var(--color-orange);
+  --plist-viewer-critical: var(--color-red);
   display: flex;
   flex-direction: column;
   height: 100%;
