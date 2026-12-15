@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- Syntax, warning and critical colours come from the theme (Obsidian's `--code-*` and `--color-*` variables), so the viewer follows the theme and light/dark mode.
+
 ## 0.1.2 - 2026-11-16
 
 - Adapt compact layouts to viewer pane width while retaining the existing viewport fallback.
